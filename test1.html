@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -14,46 +15,39 @@ body {
     font-family: 'Malgun Gothic', sans-serif;
     background: linear-gradient(135deg,#ffe6ed,#e9e4ff,#dff4ff);
     color: #655477;
-    overflow-x: hidden;
     text-align: center;
+    overflow-x: hidden;
 }
 
 .container {
-    width: min(92%, 500px);
-    margin: 55px auto;
-    padding: 35px 25px;
-    background: rgba(255,255,255,.72);
+    width: min(94%, 550px);
+    margin: 35px auto;
+    padding: 28px 20px;
+    background: rgba(255,255,255,.78);
     backdrop-filter: blur(15px);
     border: 2px solid white;
-    border-radius: 35px;
+    border-radius: 32px;
     box-shadow: 0 20px 60px #9c8bb533;
 }
 
-h1 { font-size: 30px; }
+h1 { font-size: 29px; }
+h2 { font-size: 21px; }
 .subtitle { color: #a28eae; }
 
 .character {
     font-size: 110px;
-    cursor: pointer;
     display: inline-block;
+    cursor: pointer;
     animation: float 2s infinite ease-in-out;
     user-select: none;
 }
 
-.character:active {
-    animation: jump .4s;
-}
-
 @keyframes float {
-    50% { transform: translateY(-17px) rotate(5deg); }
-}
-
-@keyframes jump {
-    50% { transform: translateY(-45px) scale(1.2); }
+    50% { transform: translateY(-15px) rotate(5deg); }
 }
 
 .message {
-    margin: 20px auto;
+    margin: 18px auto;
     padding: 18px;
     background: white;
     border-radius: 20px;
@@ -61,15 +55,15 @@ h1 { font-size: 30px; }
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 16px;
+    line-height: 1.7;
     box-shadow: 0 5px 15px #b9a5df22;
 }
 
 button {
     border: none;
     border-radius: 30px;
-    padding: 13px 20px;
-    margin: 6px;
+    padding: 12px 18px;
+    margin: 5px;
     background: #b9a5df;
     color: white;
     font-size: 14px;
@@ -79,18 +73,31 @@ button {
 }
 
 button:hover {
-    transform: translateY(-3px) scale(1.05);
+    transform: translateY(-3px) scale(1.04);
     background: #9680c3;
 }
 
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
 .section {
-    margin-top: 25px;
-    padding: 20px;
-    background: #ffffffa8;
+    margin-top: 22px;
+    padding: 22px 15px;
+    background: #ffffffb8;
     border-radius: 23px;
+    box-shadow: 0 5px 20px #b9a5df15;
 }
 
 .section h3 { margin-top: 0; }
+
+.result {
+    font-size: 15px;
+    margin-top: 12px;
+    line-height: 1.8;
+    word-break: keep-all;
+}
 
 .bar {
     width: 100%;
@@ -101,17 +108,25 @@ button:hover {
 }
 
 .bar-fill {
-    width: 100%;
     height: 100%;
+    width: 0%;
     background: linear-gradient(90deg,#f6a9c5,#c4a6ed);
-    border-radius: 20px;
-    transition: width .5s;
+    transition: width .4s;
 }
 
-.result {
-    font-size: 15px;
-    margin-top: 12px;
-    line-height: 1.7;
+.game-btn {
+    background: #f0a9c6;
+}
+
+.game-btn:hover {
+    background: #e58bb1;
+}
+
+.option {
+    display: block;
+    width: 90%;
+    max-width: 330px;
+    margin: 9px auto;
 }
 
 .heart {
@@ -134,20 +149,22 @@ button:hover {
     display: none;
     position: fixed;
     inset: 0;
-    background: #55446688;
+    background: #55446699;
     z-index: 20;
     justify-content: center;
     align-items: center;
-    padding: 20px;
+    padding: 15px;
 }
 
 .popup-content {
     background: white;
-    padding: 30px;
+    padding: 25px;
     border-radius: 28px;
-    max-width: 360px;
+    max-width: 380px;
     width: 100%;
-    animation: appear .4s;
+    max-height: 85vh;
+    overflow-y: auto;
+    animation: appear .3s;
     line-height: 1.9;
 }
 
@@ -161,6 +178,60 @@ button:hover {
     font-size: 12px;
     margin-top: 30px;
 }
+
+.big-number {
+    font-size: 35px;
+    font-weight: bold;
+    color: #ef91b6;
+}
+
+.memory-display {
+    font-size: 34px;
+    min-height: 65px;
+    letter-spacing: 7px;
+    margin: 15px;
+}
+
+#heartArena {
+    position: relative;
+    height: 260px;
+    overflow: hidden;
+    background: linear-gradient(#fceaf3,#f0e9ff);
+    border-radius: 20px;
+    margin-top: 15px;
+}
+
+.target-heart {
+    position: absolute;
+    font-size: 32px;
+    cursor: pointer;
+    user-select: none;
+    transform: translate(-50%,-50%);
+}
+
+#reactionArea {
+    padding: 35px 10px;
+    border-radius: 20px;
+    background: #eee6f5;
+    font-size: 18px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#reactionArea.ready {
+    background: #a8e6bd;
+    color: #287448;
+}
+
+#reactionArea.wait {
+    background: #ffb2b2;
+}
+
+.footer-note {
+    font-size: 12px;
+    color: #a18eae;
+}
+
 </style>
 </head>
 
@@ -168,204 +239,623 @@ button:hover {
 
 <div class="container">
 
-    <h1>동욱이만 봥 ♡</h1>
-    <p class="subtitle">오늘도 미소와 함께하는 행복한 하루</p>
+<h1>동욱이만 봥 ♡</h1>
+<p class="subtitle">오늘도 미소와 함께하는 행복한 하루</p>
 
-    <!-- 코끼리 캐릭터 -->
-    <div class="character" id="elephant" onclick="sayHello()">🐘</div>
+<div class="character" id="elephant" onclick="sayHello()">🐘</div>
 
-    <div class="message" id="message">
-        안녕! 자기야 ♡
-    </div>
+<div class="message" id="message">
+안녕! 자기야 ♡
+</div>
 
-    <button onclick="sayHello()">코끼리 만지기 🐘</button>
-    <button onclick="heartBomb()">하트 폭탄 💗</button>
+<button onclick="sayHello()">코끼리 만지기 🐘</button>
+<button onclick="heartBomb()">하트 폭탄 💗</button>
 
-    <!-- 애정도 -->
-    <div class="section">
-        <h3>💕 동욱이의 애정도</h3>
-        <div class="bar">
-            <div class="bar-fill" id="loveBar"></div>
-        </div>
-        <div class="result" id="loveText">
-            측정 결과: 100% ❤️
-        </div>
-        <button onclick="checkLove()">애정도 측정하기</button>
-    </div>
+<div class="section">
+<h3>🏆 동욱이의 전체 기록</h3>
+<div class="result">
+총 플레이 점수
+<div class="big-number" id="totalScore">0 P</div>
+코끼리 레벨 <b id="levelText">Lv.1</b>
+</div>
+</div>
 
-    <!-- 오늘의 운세 -->
-    <div class="section">
-        <h3>🔮 동욱이 오늘의 운세</h3>
-        <div class="result" id="fortune">
-            오늘의 운세를 확인해 봐!
-        </div>
-        <button onclick="getFortune()">운세 뽑기 🎰</button>
-    </div>
+<!-- 기존 애정도 -->
+<div class="section">
+<h3>💕 동욱이의 애정도</h3>
+<div class="bar"><div class="bar-fill" id="loveBar" style="width:100%"></div></div>
+<div class="result" id="loveText">측정 결과: 100% ❤️</div>
+<button onclick="checkLove()">애정도 측정하기</button>
+</div>
 
-    <!-- 결혼 테스트 -->
-    <div class="section">
-        <h3>💍 미소와 결혼할 확률은?</h3>
-        <div class="result" id="marriage">
-            진실의 시간이 다가온다...
-        </div>
-        <button onclick="marriageTest()">결과 확인하기 💒</button>
-    </div>
+<!-- 운세 -->
+<div class="section">
+<h3>🔮 오늘의 운세</h3>
+<div class="result" id="fortune">오늘의 운세를 확인해 봐!</div>
+<button onclick="getFortune()">운세 뽑기 🎰</button>
+</div>
 
-    <!-- 편지 -->
-    <div class="section">
-        <h3>💌 미소의 비밀 편지</h3>
-        <p>동욱이에게만 공개하는 특별한 메시지</p>
-        <button onclick="openLetter()">편지 열어보기 💌</button>
-    </div>
+<!-- 결혼 -->
+<div class="section">
+<h3>💍 미소와 결혼할 확률은?</h3>
+<div class="result" id="marriage">진실의 시간이 다가온다...</div>
+<button onclick="marriageTest()">결과 확인하기 💒</button>
+</div>
 
-    <!-- 장난 -->
-    <div class="section">
-        <h3>😈 동욱이 선택의 시간</h3>
-        <p>미소가 더 좋은 이유는?</p>
-        <button onclick="choice(1)">① 예뻐서</button>
-        <button onclick="choice(2)">② 귀여워서</button>
-        <button onclick="choice(3)">③ 그냥 사랑해서</button>
-        <div class="result" id="choiceResult"></div>
-    </div>
+<!-- 편지 -->
+<div class="section">
+<h3>💌 미소의 비밀 편지</h3>
+<p>동욱이에게만 공개하는 특별한 메시지</p>
+<button onclick="openLetter()">편지 열어보기 💌</button>
+</div>
 
-    <div class="footer">
-        MADE WITH LOVE BY MISO ♡<br>
-        이 사이트는 동욱이만 입장 가능합니다.
-    </div>
+<!-- 선택 -->
+<div class="section">
+<h3>😈 동욱이 선택의 시간</h3>
+<p>미소가 더 좋은 이유는?</p>
+<button onclick="choice(1)">① 예뻐서</button>
+<button onclick="choice(2)">② 귀여워서</button>
+<button onclick="choice(3)">③ 그냥 사랑해서</button>
+<div class="result" id="choiceResult"></div>
+</div>
+
+<!-- 기억력 -->
+<div class="section">
+<h3>🧠 코끼리 기억력 게임</h3>
+<p>잠깐 보여주는 이모지 순서를 기억해 봐!</p>
+<div class="memory-display" id="memoryDisplay">🐘 💗 🐰</div>
+<div class="result" id="memoryStatus">시작 버튼을 눌러줘!</div>
+<div id="memoryOptions"></div>
+<button class="game-btn" onclick="startMemory()">게임 시작</button>
+</div>
+
+<!-- 사랑 퀴즈 -->
+<div class="section">
+<h3>💗 미소 사랑 퀴즈</h3>
+<p>미소에 대해 얼마나 알고 있을까?</p>
+<div class="result" id="quizQuestion">시작 버튼을 눌러줘!</div>
+<div id="quizOptions"></div>
+<button class="game-btn" onclick="startQuiz()">퀴즈 시작</button>
+</div>
+
+<!-- 하트 잡기 -->
+<div class="section">
+<h3>💘 하트 잡기 게임</h3>
+<p>10초 동안 나타나는 하트를 최대한 많이 잡아 봐!</p>
+<div class="result" id="heartScore">점수: 0점 | 남은 시간: 10초</div>
+<div id="heartArena"></div>
+<button class="game-btn" onclick="startHeartGame()">게임 시작</button>
+</div>
+
+<!-- 밸런스 -->
+<div class="section">
+<h3>⚖️ 동욱이의 밸런스 게임</h3>
+<div class="result" id="balanceQuestion">어려운 선택의 시간!</div>
+<div id="balanceOptions">
+<button onclick="balance(0)">미소와 하루 종일 붙어 있기</button>
+<button onclick="balance(1)">미소와 평생 함께하기</button>
+</div>
+<div class="result" id="balanceResult"></div>
+<button class="game-btn" onclick="nextBalance()">다음 질문</button>
+</div>
+
+<!-- 반응속도 -->
+<div class="section">
+<h3>⚡ 사랑의 반응속도 테스트</h3>
+<p>초록색으로 바뀌면 바로 눌러!</p>
+<div id="reactionArea" onclick="reactionClick()">
+준비됐으면 시작 버튼!
+</div>
+<div class="result" id="reactionResult"></div>
+<button class="game-btn" onclick="startReaction()">테스트 시작</button>
+</div>
+
+<!-- 벌칙 -->
+<div class="section">
+<h3>😈 랜덤 벌칙 뽑기</h3>
+<p>당첨되면 미소의 명령을 수행해야 해!</p>
+<div class="result" id="punishment">어떤 벌칙이 기다리고 있을까?</div>
+<button onclick="drawPunishment()">벌칙 뽑기 🎲</button>
+</div>
+
+<!-- 궁합 -->
+<div class="section">
+<h3>💍 미소와 동욱이 궁합 테스트</h3>
+<p>질문에 솔직하게 대답해 봐!</p>
+<div class="result" id="compatQuestion">시작 버튼을 눌러줘!</div>
+<div id="compatOptions"></div>
+<div class="result" id="compatResult"></div>
+<button class="game-btn" onclick="startCompat()">궁합 테스트 시작</button>
+</div>
+
+<!-- 코끼리 키우기 -->
+<div class="section">
+<h3>🐘 나만의 코끼리 키우기</h3>
+<div class="character" id="petElephant" style="font-size:85px">🐘</div>
+<div class="result">
+<b id="petName">아기 코끼리</b><br>
+경험치 <span id="expText">0 / 100</span>
+<div class="bar"><div class="bar-fill" id="expBar"></div></div>
+<div id="petMessage">코끼리를 돌봐 줘!</div>
+</div>
+<button onclick="feedElephant()">밥 주기 🍰</button>
+<button onclick="petElephant()">쓰다듬기 💗</button>
+<button onclick="playElephant()">놀아주기 🎾</button>
+</div>
+
+<!-- 데이트 -->
+<div class="section">
+<h3>🍰 오늘의 데이트 코스</h3>
+<div class="result" id="dateResult">오늘은 어디로 갈까?</div>
+<button onclick="drawDate()">데이트 뽑기 🎰</button>
+</div>
+
+<!-- 사랑 고백 -->
+<div class="section">
+<h3>💌 미소 사랑 고백 테스트</h3>
+<p>미소가 가장 듣고 싶은 말은?</p>
+<div id="confessionOptions">
+<button class="option" onclick="confession(1)">오늘 뭐 먹지?</button>
+<button class="option" onclick="confession(2)">사랑해, 보고 싶었어!</button>
+<button class="option" onclick="confession(3)">나 잘했지?</button>
+</div>
+<div class="result" id="confessionResult"></div>
+</div>
+
+<div class="footer">
+MADE WITH LOVE BY MISO ♡<br>
+이 사이트는 동욱이만 입장 가능합니다.<br>
+🐘 동욱이는 미소의 평생 코끼리!
+</div>
 
 </div>
 
 <!-- 편지 팝업 -->
 <div class="popup" id="letterPopup" onclick="closeLetter()">
-    <div class="popup-content" onclick="event.stopPropagation()">
-        <h2>To. 자기 💗</h2>
-        자기야 안녕!<br><br>
-        오늘도 애교 많이 부려줘 <br>
-        이번달 내로 다른 애교도 하나 구상하고,<br>
-        영상도 많이 찎어놓장ㅎㅎ<br><br>
-        가끔은(?) 투정부리긴 하지만~<br>
-        그만큼 자기를 좋아한다는 뜻인 거 알징?ㅎㅎ.<br><br>
-        평생 내 말 잘듣기 약속!<br>
-        사랑해 ❤️<br><br>
-        <b>From. 미소</b><br>
-        <button onclick="closeLetter()">꼬옥 안아주기 🫂</button>
-    </div>
+<div class="popup-content" onclick="event.stopPropagation()">
+<h2>To. 자기 💗</h2>
+자기야 안녕!<br><br>
+오늘도 애교 많이 부려줘 <br>
+이번달 내로 다른 애교도 하나 구상하고,<br>
+영상도 많이 찎어놓장ㅎㅎ<br><br>
+가끔은(?) 투정부리긴 하지만~<br>
+그만큼 자기를 좋아한다는 뜻인 거 알징?ㅎㅎ.<br><br>
+평생 내 말 잘듣기 약속!<br>
+사랑해 ❤️<br><br>
+<b>From. 미소</b><br>
+<button onclick="closeLetter()">꼬옥 안아주기 🫂</button>
+</div>
 </div>
 
 <script>
 
-// 랜덤 메시지
-const messages = [
-    "오늘도 보고 싶었어 ♡",
-    "나 힘들어ㅠㅠ 애교 부려줘ㅠㅠ",
-    "누구 애인인데 이렇게 귀여워????",
-    "나랑 결혼할 거 아니면?",
-    "평생 혼자 살아줘",
-    "사랑해! ❤️",
-    "동욱이 오늘도 잘생겼네?",
-    "나 안 보고 싶었어? 😤"
+// 공통 데이터
+let totalScore = 0;
+let love = 100;
+let exp = 0;
+let level = 1;
+
+function addScore(points) {
+    totalScore += points;
+    document.getElementById("totalScore").innerText = totalScore + " P";
+}
+
+function heartBomb() {
+    for(let i=0;i<35;i++) setTimeout(createHeart,i*45);
+}
+
+function createHeart() {
+    const heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerText=["♥","♡","💗","💕"][Math.floor(Math.random()*4)];
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(20+Math.random()*25)+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),4000);
+}
+
+setInterval(createHeart,1800);
+
+const messages=[
+"오늘도 보고 싶었어 ♡",
+"나 힘들어ㅠㅠ 애교 부려줘ㅠㅠ",
+"누구 애인인데 이렇게 귀여워????",
+"나랑 결혼할 거 아니면?",
+"평생 혼자 살아줘",
+"사랑해! ❤️",
+"동욱이 오늘도 잘생겼네?",
+"나 안 보고 싶었어? 😤"
 ];
 
-let love = 100;
-
-// 코끼리 인사하기
 function sayHello() {
-    const random = Math.floor(Math.random() * messages.length);
-
-    document.getElementById("message").innerText = messages[random];
-
-    document.getElementById("elephant").innerText =
-        ["🐘","🐘","🐘","🥰","😘"][Math.floor(Math.random()*5)];
-
+    document.getElementById("message").innerText=messages[Math.floor(Math.random()*messages.length)];
+    document.getElementById("elephant").innerText=["🐘","🐘","🐘","🥰","😘"][Math.floor(Math.random()*5)];
     createHeart();
 }
 
-// 애정도 측정
 function checkLove() {
-    love = Math.min(100, love + Math.floor(Math.random()*15) + 1);
-
-    document.getElementById("loveBar").style.width = love + "%";
-
-    document.getElementById("loveText").innerText =
-        "동욱이의 애정도: " + love + "% ❤️" +
-        (love === 100 ? " 이미 최고치야! 💕" : " 더 사랑해 줘!");
+    love=Math.min(100,love+Math.floor(Math.random()*15)+1);
+    document.getElementById("loveBar").style.width=love+"%";
+    document.getElementById("loveText").innerText="동욱이의 애정도: "+love+"% ❤️"+(love===100?" 이미 최고치야! 💕":" 더 사랑해 줘!");
 }
 
-// 오늘의 운세
 function getFortune() {
-    const fortunes = [
-        "💗 오늘은 미소에게 사랑받을 운명!",
-        "🍀 뜻밖의 행복이 찾아올 예정!",
-        "💕 오늘 미소와 데이트하면 대박!",
-        "🐘 동욱이의 귀여움 지수 상승!",
-        "🍰 맛있는 걸 먹으면 행복해지는 날!",
-        "💌 오늘은 미소에게 사랑한다고 말해보기!",
-        "😈 미소의 장난을 피할 수 없는 날!",
-        "💍 결혼운이 매우 좋은 날!"
+    const list=[
+    "💗 오늘은 미소에게 사랑받을 운명!",
+    "🍀 뜻밖의 행복이 찾아올 예정!",
+    "💕 오늘 미소와 데이트하면 대박!",
+    "🐘 동욱이의 귀여움 지수 상승!",
+    "🍰 맛있는 걸 먹으면 행복해지는 날!",
+    "💌 오늘은 미소에게 사랑한다고 말해보기!",
+    "😈 미소의 장난을 피할 수 없는 날!",
+    "💍 결혼운이 매우 좋은 날!"
     ];
-
-    document.getElementById("fortune").innerText =
-        fortunes[Math.floor(Math.random()*fortunes.length)];
+    document.getElementById("fortune").innerText=list[Math.floor(Math.random()*list.length)];
 }
 
-// 결혼 테스트
 function marriageTest() {
-    document.getElementById("marriage").innerHTML =
-        "분석 중... 💗<br>두 사람의 궁합 계산 완료!<br><br>" +
-        "<span style='font-size:35px;color:#ef91b6;font-weight:bold'>100%</span>" +
-        "<br>이미 미소가 신부로 예약했습니다. 취소 불가! 💍";
-
+    document.getElementById("marriage").innerHTML="두 사람의 궁합 계산 완료!<br><span class='big-number'>100%</span><br>이미 미소가 신랑으로 예약했습니다. 취소 불가! 💍";
     heartBomb();
 }
 
-// 편지 열기
-function openLetter() {
-    document.getElementById("letterPopup").style.display = "flex";
-}
+function openLetter() { document.getElementById("letterPopup").style.display="flex"; }
+function closeLetter() { document.getElementById("letterPopup").style.display="none"; }
 
-function closeLetter() {
-    document.getElementById("letterPopup").style.display = "none";
-}
-
-// 선택지
 function choice(n) {
-    const results = [
-        "정답! 그런데 그것만으로는 설명이 부족해 😘",
-        "정답! 세상에서 제일 귀여운 건 미소야 💗",
-        "또 이거일 줄 알았냐?;;;;;;💍"
+    const results=[
+    "정답! 그런데 그것만으로는 설명이 부족해 😘",
+    "정답! 세상에서 제일 귀여운 건 미소야 💗",
+    "또 이거일 줄 알았냐?;;;;;;💍"
     ];
-
-    document.getElementById("choiceResult").innerText = results[n-1];
-
+    document.getElementById("choiceResult").innerText=results[n-1];
     heartBomb();
 }
 
-// 하트 생성
-function createHeart() {
-    const heart = document.createElement("div");
+// 1. 기억력 게임
+let memoryAnswer=[];
+let memoryActive=false;
 
-    heart.className = "heart";
-    heart.innerText = ["♥","♡","💗","💕"][Math.floor(Math.random()*4)];
+function startMemory() {
+    memoryActive=false;
+    const emojis=["🐘","💗","🍰","🌸","🐰","💍","🍓","⭐"];
+    memoryAnswer=Array.from({length:3+Math.floor(Math.random()*2)},()=>emojis[Math.floor(Math.random()*emojis.length)]);
+    document.getElementById("memoryDisplay").innerText=memoryAnswer.join(" ");
+    document.getElementById("memoryStatus").innerText="잘 기억해! 3초 뒤 사라져!";
+    document.getElementById("memoryOptions").innerHTML="";
+    setTimeout(()=>{
+        document.getElementById("memoryDisplay").innerText="❔ ❔ ❔";
+        document.getElementById("memoryStatus").innerText="순서대로 입력해 봐!";
 
-    heart.style.left = Math.random()*100 + "vw";
-    heart.style.fontSize = (20+Math.random()*25)+"px";
-
-    document.body.appendChild(heart);
-
-    setTimeout(() => heart.remove(),4000);
+        memoryActive=true;
+        const choices=[...new Set([...memoryAnswer,"🐻","🍕","🎀","🌈"])].sort(()=>Math.random()-.5);
+        choices.forEach(e=>{
+            const b=document.createElement("button");
+            b.innerText=e;
+            b.onclick=()=>memoryPick(e);
+            document.getElementById("memoryOptions").appendChild(b);
+        });
+    },3000);
 }
 
-// 하트 폭탄
-function heartBomb() {
-    for(let i=0; i<35; i++) {
-        setTimeout(createHeart, i*45);
+let memoryPicked=[];
+
+function memoryPick(e) {
+    if(!memoryActive)return;
+    memoryPicked.push(e);
+    document.getElementById("memoryDisplay").innerText=memoryPicked.join(" ");
+    if(memoryPicked.length===memoryAnswer.length) {
+        memoryActive=false;
+        if(memoryPicked.every((v,i)=>v===memoryAnswer[i])) {
+            document.getElementById("memoryStatus").innerText="대단해! 기억력 천재! +30점 💗";
+            addScore(30);
+        } else {
+            document.getElementById("memoryStatus").innerText="아쉽다! 정답은 "+memoryAnswer.join(" ")+" 였어!";
+        }
     }
 }
 
+const originalMemory=startMemory;
+const oldMemory=memoryPick;
+const memoryStart=startMemory;
+
+// 2. 미소 퀴즈
+const quizzes=[
+{q:"미소의 이름을 따서 만든 이 사이트의 주인공은?",a:["미소","동욱","코끼리"],c:0},
+{q:"미소가 동욱이에게 가장 바라는 것은?",a:["애교","청소","공부"],c:0},
+{q:"동욱이와 미소의 결혼 확률은?",a:["0%","50%","100%"],c:2},
+{q:"이 사이트의 마스코트는?",a:["곰","코끼리","고양이"],c:1},
+{q:"미소에게 사랑한다고 말하면?",a:["혼남","행복해함","모른 척"],c:1}
+];
+
+let quizIndex=0;
+let quizCorrect=0;
+
+function startQuiz() {
+    quizIndex=0;
+    quizCorrect=0;
+    showQuiz();
+}
+
+function showQuiz() {
+    if(quizIndex>=quizzes.length) {
+        document.getElementById("quizQuestion").innerText="퀴즈 종료! "+quizCorrect+"/"+quizzes.length+"개 정답! 💗";
+        document.getElementById("quizOptions").innerHTML="";
+        addScore(quizCorrect*20);
+        return;
+    }
+
+    const q=quizzes[quizIndex];
+    document.getElementById("quizQuestion").innerText=(quizIndex+1)+". "+q.q;
+    const area=document.getElementById("quizOptions");
+    area.innerHTML="";
+
+    q.a.forEach((a,i)=>{
+        const b=document.createElement("button");
+        b.className="option";
+        b.innerText=a;
+        b.onclick=()=>{
+            if(i===q.c) {
+                quizCorrect++;
+                document.getElementById("quizQuestion").innerText="정답! 역시 내 남자친구 💗";
+            } else {
+                document.getElementById("quizQuestion").innerText="땡! 미소한테 더 잘해야겠어 😈";
+            }
+            area.innerHTML="";
+            const next=document.createElement("button");
+            next.innerText="다음 문제";
+            next.onclick=()=>{quizIndex++;showQuiz();};
+            area.appendChild(next);
+        };
+        area.appendChild(b);
+    });
+}
+
+// 3. 하트 잡기
+let heartGameTimer;
+let heartGameActive=false;
+let heartGamePoints=0;
+let heartGameTime=10;
+
+function startHeartGame() {
+    clearInterval(heartGameTimer);
+    heartGameActive=true;
+    heartGamePoints=0;
+    heartGameTime=10;
+    document.getElementById("heartArena").innerHTML="";
+    updateHeartScore();
+
+    heartGameTimer=setInterval(()=>{
+        heartGameTime--;
+        updateHeartScore();
+        if(heartGameTime<=0) {
+            clearInterval(heartGameTimer);
+            heartGameActive=false;
+            document.getElementById("heartArena").innerHTML="💗 게임 종료!";
+            document.getElementById("heartScore").innerText="최종 점수: "+heartGamePoints+"점!";
+            addScore(heartGamePoints*5);
+        } else {
+            spawnHeart();
+        }
+    },500);
+}
+
+function updateHeartScore() {
+    document.getElementById("heartScore").innerText="점수: "+heartGamePoints+"점 | 남은 시간: "+heartGameTime+"초";
+}
+
+function spawnHeart() {
+    const arena=document.getElementById("heartArena");
+    const h=document.createElement("span");
+    h.className="target-heart";
+    h.innerText=["💗","💕","❤️","💖"][Math.floor(Math.random()*4)];
+    h.style.left=(10+Math.random()*80)+"%";
+    h.style.top=(10+Math.random()*80)+"%";
+    h.onclick=()=>{
+        if(!heartGameActive)return;
+        heartGamePoints++;
+        h.remove();
+        updateHeartScore();
+    };
+    arena.appendChild(h);
+    setTimeout(()=>h.remove(),1300);
+}
+
+// 4. 밸런스 게임
+const balances=[
+["미소와 하루 종일 붙어 있기","미소와 평생 함께하기"],
+["미소가 매일 애교 부리기","동욱이가 매일 애교 부리기"],
+["매일 같이 밥 먹기","매일 같이 산책하기"],
+["미소와 여행 가기","미소와 집에서 영화 보기"],
+["하루 동안 못 보기","하루 동안 연락 못 하기"]
+];
+
+let balanceIndex=0;
+
+function nextBalance() {
+    balanceIndex=(balanceIndex+1)%balances.length;
+    document.getElementById("balanceQuestion").innerText="Q. 둘 중 하나만 골라!";
+    document.getElementById("balanceResult").innerText="";
+    const area=document.getElementById("balanceOptions");
+    area.innerHTML="";
+    balances[balanceIndex].forEach((v,i)=>{
+        const b=document.createElement("button");
+        b.className="option";
+        b.innerText=v;
+        b.onclick=()=>balance(i);
+        area.appendChild(b);
+    });
+}
+
+function balance(n) {
+    document.getElementById("balanceResult").innerText=n===0?"흠... 미소가 기억해 둘게 😏":"정답! 평생 함께하자 💗";
+    addScore(5);
+}
+
+// 5. 반응속도
+let reactionState="idle";
+let reactionTimeout;
+let reactionStart=0;
+
+function startReaction() {
+    clearTimeout(reactionTimeout);
+    reactionState="waiting";
+    const area=document.getElementById("reactionArea");
+    area.className="wait";
+    area.innerText="아직 누르지 마! 기다려...";
+    document.getElementById("reactionResult").innerText="초록색이 되면 클릭!";
+    reactionTimeout=setTimeout(()=>{
+        reactionState="ready";
+        reactionStart=Date.now();
+        area.className="ready";
+        area.innerText="지금 클릭!!! 💚";
+    },1500+Math.random()*3500);
+}
+
+function reactionClick() {
+    const area=document.getElementById("reactionArea");
+    if(reactionState==="waiting") {
+        clearTimeout(reactionTimeout);
+        reactionState="idle";
+        area.className="";
+        area.innerText="너무 빨랐어! 다시 도전해!";
+        document.getElementById("reactionResult").innerText="성급한 동욱이 😆";
+    } else if(reactionState==="ready") {
+        const time=Date.now()-reactionStart;
+        reactionState="idle";
+        area.className="";
+        area.innerText="테스트 완료!";
+        document.getElementById("reactionResult").innerText="반응속도: "+time+"ms! "+(time<300?"엄청 빠르다!":"잘했어! 💗");
+        addScore(Math.max(5,Math.round(100-time/10)));
+    }
+}
+
+// 6. 벌칙
+function drawPunishment() {
+    const list=[
+    "미소에게 10초 동안 사랑한다고 말하기 💗",
+    "귀여운 애교 3개 보여주기 🥰",
+    "미소 꼬옥 안아주기 🫂",
+    "볼에 뽀뽀 3번 하기 😘",
+    "오늘 데이트 신청하기 💌",
+    "미소가 원하는 간식 사주기 🍰",
+    "사랑한다고 음성 메시지 보내기 🎤",
+    "미소에게 칭찬 5개 하기 🌸"
+    ];
+    document.getElementById("punishment").innerText=list[Math.floor(Math.random()*list.length)];
+}
+
+// 7. 궁합
+const compats=[
+{q:"둘이 데이트할 때 더 중요한 것은?",a:["맛있는 음식","함께 있는 시간"],p:[10,20]},
+{q:"다툰 뒤에는?",a:["바로 화해하기","조금 생각할 시간 갖기"],p:[20,10]},
+{q:"기념일에는?",a:["특별한 이벤트","소소한 하루"],p:[10,20]},
+{q:"주말에는?",a:["밖으로 놀러 가기","집에서 쉬기"],p:[15,15]}
+];
+
+let compatIndex=0;
+let compatPoints=0;
+
+function startCompat() {
+    compatIndex=0;
+    compatPoints=0;
+    showCompat();
+}
+
+function showCompat() {
+    if(compatIndex>=compats.length) {
+        const result=Math.min(100,80+compatPoints/4);
+        document.getElementById("compatQuestion").innerText="궁합 계산 완료!";
+        document.getElementById("compatOptions").innerHTML="";
+        document.getElementById("compatResult").innerHTML="<span class='big-number'>"+Math.round(result)+"%</span><br>역시 우리는 천생연분! 💍";
+        addScore(30);
+        heartBomb();
+        return;
+    }
+
+    const q=compats[compatIndex];
+    document.getElementById("compatQuestion").innerText=q.q;
+    const area=document.getElementById("compatOptions");
+    area.innerHTML="";
+    q.a.forEach((a,i)=>{
+        const b=document.createElement("button");
+        b.className="option";
+        b.innerText=a;
+        b.onclick=()=>{
+            compatPoints+=q.p[i];
+            compatIndex++;
+            showCompat();
+        };
+        area.appendChild(b);
+    });
+}
+
+// 8. 코끼리 키우기
+function updatePet() {
+    const stages=[
+    {name:"아기 코끼리",emoji:"🐘"},
+    {name:"꼬마 코끼리",emoji:"🐘"},
+    {name:"멋진 코끼리",emoji:"🐘"},
+    {name:"사랑받는 코끼리",emoji:"🐘"},
+    {name:"미소의 왕자 코끼리",emoji:"👑🐘"}
+    ];
+
+    let stage=Math.min(4,Math.floor((level-1)/2));
+    document.getElementById("petName").innerText=stages[stage].name;
+    document.getElementById("petElephant").innerText=stages[stage].emoji;
+    document.getElementById("expText").innerText=exp+" / 100";
+    document.getElementById("expBar").style.width=exp+"%";
+    document.getElementById("levelText").innerText="Lv."+level;
+}
+
+function growPet(amount,action) {
+    exp+=amount;
+    while(exp>=100) {
+        exp-=100;
+        level++;
+        heartBomb();
+        document.getElementById("petMessage").innerText="축하해! 코끼리가 레벨업했어! 🎉";
+    }
+    if(level>10)level=10;
+    document.getElementById("petMessage").innerText=level===10?"최고 레벨 달성! 미소의 사랑을 독차지했어! 💗":action;
+    updatePet();
+    addScore(5);
+}
+
+function feedElephant() { growPet(20,"맛있는 밥을 먹었어! 냠냠 🍰"); }
+function petElephant() { growPet(15,"쓰다듬어 줘서 행복해! 💗"); }
+function playElephant() { growPet(25,"신나게 놀았어! 🎾"); }
+
+// 9. 데이트 코스
+function drawDate() {
+    const dates=[
+    "🍰 디저트 카페에서 달달한 시간 보내기",
+    "🎬 영화 보고 팝콘 나눠 먹기",
+    "🌳 바닷가 산책하고 사진 찍기",
+    "🍜 맛있는 음식 먹으러 가기",
+    "🎮 오락실에서 내기하기",
+    "📸 인생네컷 찍기",
+    "🌃 야경 보면서 드라이브하기",
+    "🏠 집에서 영화 보며 쉬기",
+    "🛍️ 쇼핑하고 서로 선물 골라주기"
+    ];
+    document.getElementById("dateResult").innerText=dates[Math.floor(Math.random()*dates.length)];
+}
+
+// 10. 고백 테스트
+function confession(n) {
+    const result=document.getElementById("confessionResult");
+    if(n===2) {
+        result.innerText="정답! 바로 그거야! 사랑해 동욱아 ❤️";
+        addScore(20);
+        heartBomb();
+    } else {
+        result.innerText="땡! 다시 생각해 봐. 미소가 원하는 건 사랑이야! 😈";
+    }
+}
+
+updatePet();
+
 // 배경 하트
-setInterval(createHeart,1000);
-
 </script>
-
 </body>
 </html>
