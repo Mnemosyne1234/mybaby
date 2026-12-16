@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>동욱이의 작은 세상</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Malgun Gothic', sans-serif;
+    background: linear-gradient(135deg, #ffe6ed, #e9e4ff, #dff4ff);
+    overflow: hidden;
+}
+
+.container {
+    text-align: center;
+    padding: 50px;
+    background: rgba(255,255,255,0.65);
+    backdrop-filter: blur(15px);
+    border: 1px solid white;
+    border-radius: 35px;
+    box-shadow: 0 20px 60px #9c8bb533;
+}
+
+h1 {
+    color: #655477;
+    font-size: 32px;
+}
+
+.subtitle {
+    color: #9a8aa8;
+    margin-bottom: 35px;
+}
+
+.character {
+    font-size: 130px;
+    cursor: pointer;
+    display: inline-block;
+    animation: float 2s ease-in-out infinite;
+    transition: transform .3s;
+    user-select: none;
+}
+
+.character:hover {
+    transform: scale(1.2) rotate(10deg);
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-18px); }
+}
+
+.message {
+    margin-top: 25px;
+    padding: 15px 25px;
+    background: white;
+    border-radius: 20px;
+    color: #82718e;
+    font-size: 17px;
+    min-width: 220px;
+}
+
+button {
+    margin-top: 25px;
+    border: none;
+    padding: 13px 28px;
+    border-radius: 30px;
+    background: #b9a5df;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #9680c3;
+}
+
+.heart {
+    position: absolute;
+    color: #f49bb9;
+    animation: rise 4s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes rise {
+    from { transform: translateY(100vh); opacity: 1; }
+    to { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Welcome to Dongwook's World ♡</h1>
+    <p class="subtitle">오늘도 동욱이와 함께하는 행복한 하루</p>
+
+    <div class="character" onclick="sayHello()">🐻</div>
+
+    <div class="message" id="message">
+        안녕! 나는 동욱이야 ♡
+    </div>
+
+    <button onclick="sayHello()">동욱이 클릭하기 ♡</button>
+</div>
+
+<script>
+const messages = [
+    "오늘도 보고 싶었어 ♡",
+    "밥은 먹었어?",
+    "동욱이는 오늘도 귀여워!",
+    "항상 행복하자!",
+    "너와 함께라서 좋아 ♡",
+    "오늘 하루도 수고했어!",
+    "사랑해! ❤️"
+];
+
+function sayHello() {
+    const random = Math.floor(Math.random() * messages.length);
+    document.getElementById("message").innerText = messages[random];
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "♥";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 4000);
+}
+
+setInterval(createHeart, 700);
+</script>
+
+</body>
+</html>
