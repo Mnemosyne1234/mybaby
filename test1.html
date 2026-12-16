@@ -4,140 +4,361 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>동욱이만 환영해~~</title>
+<title>동욱이만 봥 ♡</title>
+
 <style>
 * { box-sizing: border-box; }
 
 body {
     margin: 0;
     min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
     font-family: 'Malgun Gothic', sans-serif;
-    background: linear-gradient(135deg, #ffe6ed, #e9e4ff, #dff4ff);
-    overflow: hidden;
+    background: linear-gradient(135deg,#ffe6ed,#e9e4ff,#dff4ff);
+    color: #655477;
+    overflow-x: hidden;
+    text-align: center;
 }
 
 .container {
-    text-align: center;
-    padding: 50px;
-    background: rgba(255,255,255,0.65);
+    width: min(92%, 500px);
+    margin: 55px auto;
+    padding: 35px 25px;
+    background: rgba(255,255,255,.72);
     backdrop-filter: blur(15px);
-    border: 1px solid white;
+    border: 2px solid white;
     border-radius: 35px;
     box-shadow: 0 20px 60px #9c8bb533;
 }
 
-h1 {
-    color: #655477;
-    font-size: 32px;
-}
-
-.subtitle {
-    color: #9a8aa8;
-    margin-bottom: 35px;
-}
+h1 { font-size: 30px; }
+.subtitle { color: #a28eae; }
 
 .character {
-    font-size: 130px;
+    font-size: 110px;
     cursor: pointer;
     display: inline-block;
-    animation: float 2s ease-in-out infinite;
-    transition: transform .3s;
+    animation: float 2s infinite ease-in-out;
     user-select: none;
 }
 
-.character:hover {
-    transform: scale(1.2) rotate(10deg);
+.character:active {
+    animation: jump .4s;
 }
 
 @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-18px); }
+    50% { transform: translateY(-17px) rotate(5deg); }
+}
+
+@keyframes jump {
+    50% { transform: translateY(-45px) scale(1.2); }
 }
 
 .message {
-    margin-top: 25px;
-    padding: 15px 25px;
+    margin: 20px auto;
+    padding: 18px;
     background: white;
     border-radius: 20px;
-    color: #82718e;
-    font-size: 17px;
-    min-width: 220px;
+    min-height: 55px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 16px;
+    box-shadow: 0 5px 15px #b9a5df22;
 }
 
 button {
-    margin-top: 25px;
     border: none;
-    padding: 13px 28px;
     border-radius: 30px;
+    padding: 13px 20px;
+    margin: 6px;
     background: #b9a5df;
     color: white;
-    font-size: 15px;
+    font-size: 14px;
+    font-weight: bold;
     cursor: pointer;
+    transition: .2s;
 }
 
 button:hover {
+    transform: translateY(-3px) scale(1.05);
     background: #9680c3;
 }
 
+.section {
+    margin-top: 25px;
+    padding: 20px;
+    background: #ffffffa8;
+    border-radius: 23px;
+}
+
+.section h3 { margin-top: 0; }
+
+.bar {
+    width: 100%;
+    height: 17px;
+    background: #eee6f5;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg,#f6a9c5,#c4a6ed);
+    border-radius: 20px;
+    transition: width .5s;
+}
+
+.result {
+    font-size: 15px;
+    margin-top: 12px;
+    line-height: 1.7;
+}
+
 .heart {
-    position: absolute;
+    position: fixed;
+    bottom: -30px;
     color: #f49bb9;
-    animation: rise 4s linear infinite;
     pointer-events: none;
+    animation: rise 4s linear forwards;
+    z-index: 10;
 }
 
 @keyframes rise {
-    from { transform: translateY(100vh); opacity: 1; }
-    to { transform: translateY(-10vh); opacity: 0; }
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
 }
+
+.popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #55446688;
+    z-index: 20;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.popup-content {
+    background: white;
+    padding: 30px;
+    border-radius: 28px;
+    max-width: 360px;
+    width: 100%;
+    animation: appear .4s;
+    line-height: 1.9;
+}
+
+@keyframes appear {
+    from { transform: scale(.5); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.footer {
+    color: #a18eae;
+    font-size: 12px;
+    margin-top: 30px;
+}
+
 </style>
 </head>
 
 <body>
 
 <div class="container">
-    <h1>Welcome to Dongwook's World ♡</h1>
+
+    <h1>동욱이만 봥 ♡</h1>
     <p class="subtitle">오늘도 미소와 함께하는 행복한 하루</p>
 
-    <div class="character" onclick="sayHello()">🐻</div>
+    <!-- 캐릭터 -->
+    <div class="character" id="bear" onclick="sayHello()">🐻</div>
 
     <div class="message" id="message">
         안녕! 자기야 ♡
     </div>
 
-    <button onclick="sayHello()">동욱이 클릭하기 ♡</button>
+    <button onclick="sayHello()">곰돌이 만지기 🐾</button>
+    <button onclick="heartBomb()">하트 폭탄 💗</button>
+
+    <!-- 애정도 -->
+    <div class="section">
+        <h3>💕 동욱이의 애정도</h3>
+        <div class="bar">
+            <div class="bar-fill" id="loveBar"></div>
+        </div>
+        <div class="result" id="loveText">
+            측정 결과: 100% ❤️
+        </div>
+        <button onclick="checkLove()">애정도 측정하기</button>
+    </div>
+
+    <!-- 오늘의 운세 -->
+    <div class="section">
+        <h3>🔮 동욱이 오늘의 운세</h3>
+        <div class="result" id="fortune">
+            오늘의 운세를 확인해 봐!
+        </div>
+        <button onclick="getFortune()">운세 뽑기 🎰</button>
+    </div>
+
+    <!-- 결혼 테스트 -->
+    <div class="section">
+        <h3>💍 미소와 결혼할 확률은?</h3>
+        <div class="result" id="marriage">
+            진실의 시간이 다가온다...
+        </div>
+        <button onclick="marriageTest()">결과 확인하기 💒</button>
+    </div>
+
+    <!-- 편지 -->
+    <div class="section">
+        <h3>💌 미소의 비밀 편지</h3>
+        <p>동욱이에게만 공개하는 특별한 메시지</p>
+        <button onclick="openLetter()">편지 열어보기 💌</button>
+    </div>
+
+    <!-- 장난 -->
+    <div class="section">
+        <h3>😈 동욱이 선택의 시간</h3>
+        <p>미소가 더 좋은 이유는?</p>
+        <button onclick="choice(1)">① 예뻐서</button>
+        <button onclick="choice(2)">② 귀여워서</button>
+        <button onclick="choice(3)">③ 그냥 사랑해서</button>
+        <div class="result" id="choiceResult"></div>
+    </div>
+
+    <div class="footer">
+        MADE WITH LOVE BY MISO ♡<br>
+        이 사이트는 동욱이만 입장 가능합니다.
+    </div>
+
+</div>
+
+<!-- 편지 팝업 -->
+<div class="popup" id="letterPopup" onclick="closeLetter()">
+    <div class="popup-content" onclick="event.stopPropagation()">
+        <h2>To. 자기 💗</h2>
+        자기야 안녕!<br><br>
+        오늘도 애교 많이 부려줘 <br>
+        이번달 내로 다른 애교도 하나 구상하고,<br>
+        영상도 많이 찎어놓장ㅎㅎ<br><br>
+        가끔은(?) 투정부리긴 하지만~<br>
+        그만큼 자기를 좋아한다는 뜻인 거 알징?ㅎㅎ.<br><br>
+        평생 내 말 잘듣기 약속!<br>
+        사랑해 ❤️<br><br>
+        <b>From. 미소</b><br>
+        <button onclick="closeLetter()">꼬옥 안아주기 🫂</button>
+    </div>
 </div>
 
 <script>
+
+// 랜덤 메시지
 const messages = [
     "오늘도 보고 싶었어 ♡",
-    "나 힘들어ㅠㅠ 애교부려줘ㅠㅠ",
+    "나 힘들어ㅠㅠ 애교 부려줘ㅠㅠ",
     "누구 애인인데 이렇게 귀여워????",
     "나랑 결혼할 거 아니면?",
     "평생 혼자 살아줘",
-    "사랑해! ❤️"
+    "사랑해! ❤️",
+    "동욱이 오늘도 잘생겼네?",
+    "나 안 보고 싶었어? 😤"
 ];
+
+let love = 100;
 
 function sayHello() {
     const random = Math.floor(Math.random() * messages.length);
     document.getElementById("message").innerText = messages[random];
+
+    document.getElementById("bear").innerText =
+        ["🐻","🥰","😘","🐻‍❄️","😍"][Math.floor(Math.random()*5)];
+
+    createHeart();
 }
 
+// 애정도 측정
+function checkLove() {
+    love = Math.min(100, love + Math.floor(Math.random()*15) + 1);
+
+    document.getElementById("loveBar").style.width = love + "%";
+    document.getElementById("loveText").innerText =
+        "동욱이의 애정도: " + love + "% ❤️" +
+        (love === 100 ? " 이미 최고치야! 💕" : " 더 사랑해 줘!");
+}
+
+// 오늘의 운세
+function getFortune() {
+    const fortunes = [
+        "💗 오늘은 미소에게 사랑받을 운명!",
+        "🍀 뜻밖의 행복이 찾아올 예정!",
+        "💕 오늘 미소와 데이트하면 대박!",
+        "🐻 동우기의 귀여움 지수 상승!",
+        "🍰 맛있는 걸 먹으면 행복해지는 날!",
+        "💌 오늘은 미소에게 사랑한다고 말해보기!",
+        "😈 미소의 장난을 피할 수 없는 날!",
+        "💍 결혼운이 매우 좋은 날!"
+    ];
+
+    document.getElementById("fortune").innerText =
+        fortunes[Math.floor(Math.random()*fortunes.length)];
+}
+
+// 결혼 테스트
+function marriageTest() {
+    document.getElementById("marriage").innerHTML =
+        "분석 중... 💗<br>두 사람의 궁합 계산 완료!<br><br>" +
+        "<span style='font-size:35px;color:#ef91b6;font-weight:bold'>100%</span>" +
+        "<br>이미 미소가 신부로 예약했습니다. 취소 불가! 💍";
+    heartBomb();
+}
+
+// 편지 열기
+function openLetter() {
+    document.getElementById("letterPopup").style.display = "flex";
+}
+
+function closeLetter() {
+    document.getElementById("letterPopup").style.display = "none";
+}
+
+// 선택지
+function choice(n) {
+    const results = [
+        "정답! 그런데 그것만으로는 설명이 부족해 😘",
+        "정답! 세상에서 제일 귀여운 건 미소야 💗",
+        "이야... 드디어 정답을 골랐군. 합격! 💍"
+    ];
+
+    document.getElementById("choiceResult").innerText = results[n-1];
+    heartBomb();
+}
+
+// 하트 생성
 function createHeart() {
     const heart = document.createElement("div");
     heart.className = "heart";
-    heart.innerText = "♥";
-    heart.style.left = Math.random() * 100 + "vw";
-    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+    heart.innerText = ["♥","♡","💗","💕"][Math.floor(Math.random()*4)];
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (20+Math.random()*25)+"px";
     document.body.appendChild(heart);
 
-    setTimeout(() => heart.remove(), 4000);
+    setTimeout(() => heart.remove(),4000);
 }
 
-setInterval(createHeart, 700);
+// 하트 폭탄
+function heartBomb() {
+    for(let i=0; i<35; i++) {
+        setTimeout(createHeart, i*45);
+    }
+}
+
+// 배경 하트
+setInterval(createHeart,1000);
+
 </script>
 
 </body>
