@@ -1,0 +1,606 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>미소를 얼마나 사랑해? 💗</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 25px 12px;
+    font-family: 'Malgun Gothic', sans-serif;
+    background: linear-gradient(135deg,#ffe6ed,#e9e4ff,#dff4ff);
+    color: #655477;
+    text-align: center;
+}
+
+.container {
+    width: min(100%, 520px);
+    margin: 25px auto;
+    padding: 30px 22px;
+    background: rgba(255,255,255,.82);
+    border: 2px solid white;
+    border-radius: 30px;
+    box-shadow: 0 20px 60px #9c8bb533;
+}
+
+h1 {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #a28eae;
+    font-size: 14px;
+}
+
+.elephant {
+    font-size: 85px;
+    margin: 15px 0;
+    animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float {
+    50% {
+        transform: translateY(-12px) rotate(5deg);
+    }
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #9b85b5;
+    margin-bottom: 8px;
+}
+
+.progress {
+    width: 100%;
+    height: 12px;
+    background: #eee6f5;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg,#f6a9c5,#c4a6ed);
+    transition: width .4s;
+}
+
+.question-box {
+    margin-top: 25px;
+    padding: 25px 15px;
+    background: #fff8fc;
+    border-radius: 22px;
+}
+
+.question-number {
+    color: #e69ab9;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.question {
+    font-size: 19px;
+    font-weight: bold;
+    line-height: 1.6;
+    margin: 18px 0;
+    word-break: keep-all;
+}
+
+.options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.option {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #eee4f5;
+    border-radius: 16px;
+    background: white;
+    color: #655477;
+    font-size: 15px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.option:hover:not(:disabled) {
+    background: #fff0f6;
+    border-color: #efa9c7;
+    transform: translateY(-2px);
+}
+
+.option.correct {
+    background: #e3f8e9;
+    border-color: #8bd5a1;
+    color: #34834c;
+}
+
+.option.wrong {
+    background: #ffe8eb;
+    border-color: #f0a0ae;
+    color: #bb5269;
+}
+
+.option:disabled {
+    cursor: default;
+}
+
+.feedback {
+    min-height: 55px;
+    margin-top: 18px;
+    font-size: 15px;
+    line-height: 1.7;
+    font-weight: bold;
+}
+
+button.main-btn {
+    border: none;
+    border-radius: 30px;
+    padding: 14px 25px;
+    margin-top: 18px;
+    background: #b9a5df;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button.main-btn:hover {
+    background: #9680c3;
+    transform: scale(1.04);
+}
+
+.result-box {
+    display: none;
+    padding: 25px 10px;
+}
+
+.score {
+    font-size: 55px;
+    font-weight: bold;
+    color: #ed91b6;
+    margin: 15px;
+}
+
+.grade {
+    font-size: 23px;
+    font-weight: bold;
+    margin: 15px;
+}
+
+.result-message {
+    line-height: 1.9;
+    background: #fff5fa;
+    padding: 20px;
+    border-radius: 20px;
+    margin-top: 20px;
+}
+
+.footer {
+    margin-top: 30px;
+    font-size: 12px;
+    color: #a18eae;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    pointer-events: none;
+    animation: rise 4s linear forwards;
+    z-index: 10;
+}
+
+@keyframes rise {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.hidden {
+    display: none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>💗 미소 사랑 퀴즈 💗</h1>
+    <p class="subtitle">동욱이는 미소에 대해 얼마나 알고 있을까?</p>
+
+    <div class="elephant">🐘</div>
+
+    <div id="quizArea">
+
+        <div class="progress-info">
+            <span id="progressText">문제 1 / 10</span>
+            <span id="scoreText">현재 점수 0점</span>
+        </div>
+
+        <div class="progress">
+            <div class="progress-fill" id="progressBar"></div>
+        </div>
+
+        <div class="question-box">
+
+            <div class="question-number" id="questionNumber">
+                QUESTION 01
+            </div>
+
+            <div class="question" id="question">
+                미소가 가장 좋아하는 것은?
+            </div>
+
+            <div class="options" id="options"></div>
+
+            <div class="feedback" id="feedback"></div>
+
+            <button class="main-btn hidden" id="nextButton" onclick="nextQuestion()">
+                다음 문제 💗
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="result-box" id="resultArea">
+
+        <h2>🎉 퀴즈 종료!</h2>
+
+        <p>동욱이의 미소 사랑 점수는?</p>
+
+        <div class="score" id="finalScore">0점</div>
+
+        <div class="grade" id="finalGrade"></div>
+
+        <div class="result-message" id="finalMessage"></div>
+
+        <p id="correctCount"></p>
+
+        <button class="main-btn" onclick="restartQuiz()">
+            다시 도전하기 🔄
+        </button>
+
+    </div>
+
+    <div class="footer">
+        MADE WITH LOVE BY MISO ♡<br>
+        동욱이만 입장 가능한 비밀 시험장 🐘
+    </div>
+
+</div>
+
+<script>
+
+// 퀴즈 데이터
+const questions = [
+
+{
+    q: "미소가 가장 좋아하는 것은?",
+    a: ["동욱이", "잠자기", "혼자 놀기", "공부하기"],
+    c: 0,
+    msg: "당연하지! 미소는 동욱이를 좋아하지 💗"
+},
+
+{
+    q: "미소가 동욱이에게 가장 바라는 것은?",
+    a: ["비싼 선물", "애교와 사랑 표현", "매일 공부하기", "혼자 있기"],
+    c: 1,
+    msg: "정답! 애교 많이 부려줘야 해 🥰"
+},
+
+{
+    q: "미소가 삐졌을 때 가장 좋은 행동은?",
+    a: ["모른 척하기", "같이 삐지기", "꼬옥 안아주기", "도망가기"],
+    c: 2,
+    msg: "역시 잘 알고 있네! 꼭 안아줘 🫂"
+},
+
+{
+    q: "미소와 동욱이의 결혼 확률은?",
+    a: ["10%", "50%", "80%", "100%"],
+    c: 3,
+    msg: "이건 고민할 필요도 없는 문제지! 💍"
+},
+
+{
+    q: "미소가 가장 듣고 싶은 말은?",
+    a: ["밥 먹었어?", "사랑해, 보고 싶었어", "잘 자", "나 바빠"],
+    c: 1,
+    msg: "정답! 앞으로도 자주 말해줘 ❤️"
+},
+
+{
+    q: "미소가 투정부리는 이유는?",
+    a: ["동욱이가 싫어서", "심심해서", "그만큼 좋아해서", "배고파서"],
+    c: 2,
+    msg: "맞아! 좋아하니까 투정도 부리는 거야 😘"
+},
+
+{
+    q: "미소와 데이트할 때 가장 중요한 것은?",
+    a: ["비싼 장소", "유명한 맛집", "함께하는 시간", "쇼핑"],
+    c: 2,
+    msg: "정답! 어디든 같이 있으면 좋지 💕"
+},
+
+{
+    q: "미소가 동욱이에게 원하는 미래는?",
+    a: ["각자 살기", "평생 함께하기", "가끔 연락하기", "모르는 척하기"],
+    c: 1,
+    msg: "이제 도망갈 수 없어! 평생 함께하자 💍"
+},
+
+{
+    q: "미소가 가장 좋아하는 동욱이의 모습은?",
+    a: ["잘 웃는 모습", "애교 부리는 모습", "다정한 모습", "전부 다"],
+    c: 3,
+    msg: "정답! 동욱이는 모든 모습이 좋아 💗"
+},
+
+{
+    q: "마지막 문제! 동욱이가 미소에게 해야 할 말은?",
+    a: ["나중에 말할게", "사랑해 미소야!", "배고파", "잘 모르겠어"],
+    c: 1,
+    msg: "최고야! 미소도 동욱이를 사랑해 ❤️"
+}
+
+];
+
+// 게임 변수
+let current = 0;
+let score = 0;
+let correct = 0;
+let answered = false;
+
+// 문제 표시
+function showQuestion() {
+
+    answered = false;
+
+    const q = questions[current];
+
+    document.getElementById("questionNumber").innerText =
+        "QUESTION " + String(current + 1).padStart(2,"0");
+
+    document.getElementById("question").innerText = q.q;
+
+    document.getElementById("progressText").innerText =
+        "문제 " + (current + 1) + " / " + questions.length;
+
+    document.getElementById("scoreText").innerText =
+        "현재 점수 " + score + "점";
+
+    document.getElementById("progressBar").style.width =
+        (current / questions.length * 100) + "%";
+
+    document.getElementById("feedback").innerText = "";
+
+    document.getElementById("nextButton").classList.add("hidden");
+
+    const area = document.getElementById("options");
+
+    area.innerHTML = "";
+
+    q.a.forEach((answer,index) => {
+
+        const button = document.createElement("button");
+
+        button.className = "option";
+
+        button.innerText =
+            ["① ","② ","③ ","④ "][index] + answer;
+
+        button.onclick = () => checkAnswer(index,button);
+
+        area.appendChild(button);
+
+    });
+
+}
+
+// 정답 확인
+function checkAnswer(index,button) {
+
+    if(answered) return;
+
+    answered = true;
+
+    const q = questions[current];
+
+    const buttons = document.querySelectorAll(".option");
+
+    buttons.forEach((b,i) => {
+
+        b.disabled = true;
+
+        if(i === q.c) {
+            b.classList.add("correct");
+        }
+
+    });
+
+    if(index === q.c) {
+
+        score += 10;
+        correct++;
+
+        document.getElementById("feedback").innerText =
+            "⭕ 정답! " + q.msg;
+
+        createHeart();
+
+    } else {
+
+        button.classList.add("wrong");
+
+        document.getElementById("feedback").innerText =
+            "❌ 아쉽다! 정답은 " + q.a[q.c] + " 이야!";
+
+    }
+
+    document.getElementById("scoreText").innerText =
+        "현재 점수 " + score + "점";
+
+    document.getElementById("nextButton").classList.remove("hidden");
+
+    document.getElementById("nextButton").innerText =
+        current === questions.length - 1 ?
+        "최종 결과 확인하기 💌" : "다음 문제 💗";
+
+}
+
+// 다음 문제
+function nextQuestion() {
+
+    current++;
+
+    if(current < questions.length) {
+
+        showQuestion();
+
+    } else {
+
+        showResult();
+
+    }
+
+}
+
+// 결과 확인
+function showResult() {
+
+    document.getElementById("quizArea").style.display = "none";
+
+    document.getElementById("resultArea").style.display = "block";
+
+    document.getElementById("progressBar").style.width = "100%";
+
+    document.getElementById("finalScore").innerText = score + "점";
+
+    document.getElementById("correctCount").innerText =
+        "총 " + questions.length + "문제 중 " + correct + "문제 정답!";
+
+    let grade = "";
+    let message = "";
+
+    if(score === 100) {
+
+        grade = "👑 미소 사랑 만렙!";
+
+        message =
+            "세상에... 완벽해!<br>" +
+            "동욱이는 미소를 정말 잘 알고 있구나.<br>" +
+            "이 정도면 평생 남자친구 자격 합격!<br><br>" +
+            "미소가 평생 옆에 있어 줄게 ❤️";
+
+    } else if(score >= 80) {
+
+        grade = "💗 미소 사랑 우수상!";
+
+        message =
+            "역시 내 남자친구답다!<br>" +
+            "조금만 더 노력하면 만점이야.<br>" +
+            "앞으로도 미소에게 사랑 많이 표현하기!";
+
+    } else if(score >= 60) {
+
+        grade = "💕 미소 사랑 성장 중!";
+
+        message =
+            "아직 모르는 게 조금 있네?ㅎㅎ<br>" +
+            "미소에 대해 더 많이 알아가자!<br>" +
+            "애정 표현도 잊지 말기!";
+
+    } else if(score >= 40) {
+
+        grade = "🐘 미소 공부가 필요해!";
+
+        message =
+            "동욱아... 조금 서운한데? 😤<br>" +
+            "미소에 대해 더 공부하고 다시 도전해 봐!";
+
+    } else {
+
+        grade = "😈 사랑 재시험 대상!";
+
+        message =
+            "이럴 수가...!<br>" +
+            "오늘부터 미소에 대해 집중 공부하기!<br>" +
+            "재시험은 무조건 만점이야!";
+    }
+
+    document.getElementById("finalGrade").innerText = grade;
+
+    document.getElementById("finalMessage").innerHTML = message;
+
+    heartBomb();
+
+}
+
+// 다시 시작
+function restartQuiz() {
+
+    current = 0;
+    score = 0;
+    correct = 0;
+
+    document.getElementById("quizArea").style.display = "block";
+
+    document.getElementById("resultArea").style.display = "none";
+
+    showQuestion();
+
+}
+
+// 하트 효과
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.innerText = ["♥","♡","💗","💕"][Math.floor(Math.random()*4)];
+
+    heart.style.left = Math.random()*100 + "vw";
+
+    heart.style.fontSize = (20+Math.random()*25) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(),4000);
+
+}
+
+function heartBomb() {
+
+    for(let i=0;i<35;i++) {
+
+        setTimeout(createHeart,i*45);
+
+    }
+
+}
+
+// 첫 화면
+showQuestion();
+
+</script>
+
+</body>
+</html>
