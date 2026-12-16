@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -162,7 +161,6 @@ button:hover {
     font-size: 12px;
     margin-top: 30px;
 }
-
 </style>
 </head>
 
@@ -173,14 +171,14 @@ button:hover {
     <h1>동욱이만 봥 ♡</h1>
     <p class="subtitle">오늘도 미소와 함께하는 행복한 하루</p>
 
-    <!-- 캐릭터 -->
-    <div class="character" id="bear" onclick="sayHello()">🐻</div>
+    <!-- 코끼리 캐릭터 -->
+    <div class="character" id="elephant" onclick="sayHello()">🐘</div>
 
     <div class="message" id="message">
         안녕! 자기야 ♡
     </div>
 
-    <button onclick="sayHello()">곰돌이 만지기 🐾</button>
+    <button onclick="sayHello()">코끼리 만지기 🐘</button>
     <button onclick="heartBomb()">하트 폭탄 💗</button>
 
     <!-- 애정도 -->
@@ -270,12 +268,14 @@ const messages = [
 
 let love = 100;
 
+// 코끼리 인사하기
 function sayHello() {
     const random = Math.floor(Math.random() * messages.length);
+
     document.getElementById("message").innerText = messages[random];
 
-    document.getElementById("bear").innerText =
-        ["🐻","🥰","😘","🐻‍❄️","😍"][Math.floor(Math.random()*5)];
+    document.getElementById("elephant").innerText =
+        ["🐘","🐘","🐘","🥰","😘"][Math.floor(Math.random()*5)];
 
     createHeart();
 }
@@ -285,6 +285,7 @@ function checkLove() {
     love = Math.min(100, love + Math.floor(Math.random()*15) + 1);
 
     document.getElementById("loveBar").style.width = love + "%";
+
     document.getElementById("loveText").innerText =
         "동욱이의 애정도: " + love + "% ❤️" +
         (love === 100 ? " 이미 최고치야! 💕" : " 더 사랑해 줘!");
@@ -296,7 +297,7 @@ function getFortune() {
         "💗 오늘은 미소에게 사랑받을 운명!",
         "🍀 뜻밖의 행복이 찾아올 예정!",
         "💕 오늘 미소와 데이트하면 대박!",
-        "🐻 동우기의 귀여움 지수 상승!",
+        "🐘 동욱이의 귀여움 지수 상승!",
         "🍰 맛있는 걸 먹으면 행복해지는 날!",
         "💌 오늘은 미소에게 사랑한다고 말해보기!",
         "😈 미소의 장난을 피할 수 없는 날!",
@@ -313,6 +314,7 @@ function marriageTest() {
         "분석 중... 💗<br>두 사람의 궁합 계산 완료!<br><br>" +
         "<span style='font-size:35px;color:#ef91b6;font-weight:bold'>100%</span>" +
         "<br>이미 미소가 신부로 예약했습니다. 취소 불가! 💍";
+
     heartBomb();
 }
 
@@ -334,16 +336,20 @@ function choice(n) {
     ];
 
     document.getElementById("choiceResult").innerText = results[n-1];
+
     heartBomb();
 }
 
 // 하트 생성
 function createHeart() {
     const heart = document.createElement("div");
+
     heart.className = "heart";
     heart.innerText = ["♥","♡","💗","💕"][Math.floor(Math.random()*4)];
+
     heart.style.left = Math.random()*100 + "vw";
     heart.style.fontSize = (20+Math.random()*25)+"px";
+
     document.body.appendChild(heart);
 
     setTimeout(() => heart.remove(),4000);
